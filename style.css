@@ -1,0 +1,21 @@
+:root{--v:#6d28d9;--vl:#f3eefe;--t:#1c1530;--m:#6b647c;--l:#e6e0f2}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--t);font:15px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 190px}
+h1{margin:0 0 4px;font-size:26px}p{margin:6px 0;color:var(--m)}
+button{font:inherit;border:1px solid var(--l);background:#fff;color:var(--t);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.on{background:var(--v);border-color:var(--v);color:#fff}button:disabled{opacity:.4;cursor:default}
+#drop{display:block;margin:16px 0;border:2px dashed var(--v);background:var(--vl);border-radius:14px;padding:26px;text-align:center;cursor:pointer}
+#drop.over{filter:brightness(.95)}
+ul{padding-left:20px}details{border:1px solid var(--l);border-radius:12px;padding:10px 14px;margin-bottom:16px}summary{cursor:pointer;font-weight:600}
+pre{background:var(--vl);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tr{border:1px solid var(--l);border-radius:12px;padding:10px;margin-top:10px}.tr.off canvas{opacity:.2}
+.tr b{flex:1;min-width:120px}canvas{width:100%;height:44px;display:block;margin-top:8px;cursor:pointer}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--v);padding:10px 16px}
+#bar .row{max-width:760px;margin:auto;justify-content:center}
+#seek{display:block;width:100%;max-width:760px;margin:0 auto 8px}#msg{min-height:20px;color:var(--v)}input[type=range]{accent-color:var(--v)}
+li{margin:12px 0}h2{font-size:18px;color:var(--v);margin:18px 0 4px}h3{font-size:15px;margin:0}code{background:var(--vl);padding:1px 4px;border-radius:4px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);border-left:2px solid var(--t);margin-top:10px}
+.bar{border-right:2px solid var(--t);border-bottom:1px solid var(--l);padding:4px 6px 10px;cursor:pointer;min-width:0}.bar small{color:var(--m);font-size:11px}
+.bar div{display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px;font-size:20px;font-weight:700}.bar.now{background:var(--v);color:#fff}.bar.now small{color:#fff}
+.bar input{width:100%;font:inherit}#gbox{margin-top:24px}select,input[type=number]{font:inherit;padding:5px;border:1px solid var(--l);border-radius:8px}input[type=number]{width:80px}
