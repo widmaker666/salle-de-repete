@@ -23,6 +23,9 @@ function draw(){
     const d=document.createElement('div');d.className='tr';
     d.innerHTML='<div class="row"><b></b><button class="s">Isoler</button><button class="m">Couper</button><input type="range" min="0" max="150" aria-label="Volume"><button class="x" aria-label="Retirer">✕</button></div><canvas width="900" height="44"></canvas>';
     d.querySelector('b').textContent=t.name;
+    if(t.name==='Guitare'&&t.buf.numberOfChannels>1){const box=d.querySelector('.x');
+      for(const[k,txt]of[[0,'Guitare gauche'],[1,'Guitare droite']]){const btn=document.createElement('button');btn.textContent=txt;btn.className=t.side===k?'on':'';
+        btn.onclick=()=>{t.side=t.side===k?undefined:k;draw();render()};box.before(btn)}}
     const v=d.querySelector('input');v.value=t.vol*100;
     v.oninput=()=>{t.vol=v.value/100;later()};
     d.querySelector('.s').onclick=()=>{t.solo=!t.solo;sync()};
@@ -41,7 +44,7 @@ function sync(){paint();render()}
 function later(){clearTimeout(timer);timer=setTimeout(render,250)}
 function render(){
   const L=new Float32Array(len),R=new Float32Array(len);
-  for(const t of active()){const l=t.buf.getChannelData(0),r=t.buf.numberOfChannels>1?t.buf.getChannelData(1):l;
+  for(const t of active()){const l=t.buf.getChannelData(t.side??0),r=t.side!==undefined?l:t.buf.numberOfChannels>1?t.buf.getChannelData(1):l;
     for(let i=0;i<l.length;i++){L[i]+=l[i]*t.vol;R[i]+=r[i]*t.vol}}
   let pk=1;for(let i=0;i<len;i++)pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));
   const pcm=new Int16Array(len*2);
